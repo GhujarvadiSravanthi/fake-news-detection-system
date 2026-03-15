@@ -1,62 +1,43 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-import joblib
-import re
+import pickle
 
 app = Flask(__name__)
-CORS(app)  # Enable cross-origin requests
+CORS(app)
 
-# Load trained model and vectorizer
-model = joblib.load("model.pkl")
-vectorizer = joblib.load("vectorizer.pkl")
+model = pickle.load(open("model.pkl", "rb"))
+vectorizer = pickle.load(open("vectorizer.pkl", "rb"))
 
-@app.route("/", methods=["GET"])
+MODEL_ACCURACY = 96.4   # example accuracy
+
+@app.route("/")
 def home():
-    return jsonify({"message": "🧠 Fake News Detection API is running!"})
+    return "Fake News Detection API Running"
 
 @app.route("/predict", methods=["POST"])
 def predict():
-    try:
-        data = request.get_json()
-        text = data.get("text", "")
 
-        if not text.strip():
-            return jsonify({"error": "No text provided"}), 400
+    data = request.json
+    news = data["text"]
 
-        # Clean and transform text
-        cleaned_text = re.sub(r"[^a-zA-Z\s]", "", text)
-        vectorized_text = vectorizer.transform([cleaned_text])
-        prediction = model.predict(vectorized_text)[0]
+    # transform text
+    transformed = vectorizer.transform([news])
 
-        # Define simple logic for real/fake classification
-        fake_labels = ["fake", "left-news", "right-news", "satire"]
-        real_labels = ["real", "reliable", "politics", "worldnews"]
+    # prediction
+    prediction = model.predict(transformed)[0]
 
-        # Determine explanation
-        text_lower = text.lower()
-        if prediction in fake_labels:
-            result = "Fake News ❌"
-            if any(word in text_lower for word in ["miracle", "cure", "secret", "shocking", "unbelievable"]):
-                reason = "Because it contains exaggerated or sensational claims."
-            elif "scientist" in text_lower or "research" in text_lower:
-                reason = "Because it makes scientific claims without credible evidence."
-            else:
-                reason = "Because it lacks reliable or verifiable information."
-        else:
-            result = "Real News ✅"
-            if "government" in text_lower or "official" in text_lower:
-                reason = "Because it reports verifiable facts or official statements."
-            else:
-                reason = "Because it appears factual and unbiased."
+    # decision score
+    score = model.decision_function(transformed)[0]
 
-        return jsonify({
-            "prediction": result,
-            "reason": reason
-        })
+    # convert to confidence
+    confidence = abs(score) / (abs(score) + 1)
 
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
+    result = "REAL NEWS" if prediction == 1 else "FAKE NEWS"
 
+    return jsonify({
+        "prediction": result,
+        "confidence": round(confidence * 100, 2)
+    })
 
 if __name__ == "__main__":
     app.run(debug=True)

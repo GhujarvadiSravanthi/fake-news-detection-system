@@ -1,64 +1,85 @@
-body {
-  font-family: "Poppins", sans-serif;
-  background: linear-gradient(to right, #1e3c72, #2a5298);
-  color: white;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 0;
+body{
+  margin:0;
+  font-family: Arial;
+  background: linear-gradient(135deg,#1f4037,#99f2c8);
 }
 
-.container {
-  width: 90%;
-  max-width: 600px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 30px;
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
-  text-align: center;
+.dashboard{
+  width:70%;
+  margin:auto;
+  padding:40px;
 }
 
-h1 {
-  margin-bottom: 20px;
+h1{
+  text-align:center;
+  color:white;
 }
 
-textarea {
-  width: 100%;
-  height: 150px;
-  padding: 10px;
-  border-radius: 10px;
-  border: none;
-  font-size: 16px;
-  margin-bottom: 15px;
+.card{
+  background:white;
+  padding:25px;
+  border-radius:10px;
+  margin-top:20px;
 }
 
-button {
-  background: #ffb400;
-  border: none;
-  border-radius: 10px;
-  color: black;
-  padding: 10px 20px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: 0.3s;
+textarea{
+  width:100%;
+  height:120px;
+  padding:10px;
 }
 
-button:hover {
-  background: #ffc93c;
+button{
+  margin-top:15px;
+  padding:10px 20px;
+  font-size:16px;
+  background:#4CAF50;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
 }
 
-.result {
-  margin-top: 20px;
-  padding: 15px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.15);
+.result-card{
+  background:white;
+  padding:20px;
+  margin-top:20px;
+  border-radius:10px;
 }
 
-.real {
-  color: #00ff99;
+.real{
+  color:green;
+  font-weight:bold;
 }
 
-.fake {
-  color: #ff4b5c;
+.fake{
+  color:red;
+  font-weight:bold;
+}
+
+.progress-bar{
+  width:100%;
+  height:20px;
+  background:#ddd;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+.progress{
+  height:100%;
+  background:#4CAF50;
+  border-radius:10px;
+}
+
+.history{
+  background:white;
+  padding:20px;
+  margin-top:20px;
+  border-radius:10px;
+}
+
+.history-item{
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #eee;
+  padding:8px;
 }
